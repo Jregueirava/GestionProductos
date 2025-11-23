@@ -13,7 +13,9 @@ import androidx.navigation.navArgument
 import com.example.gestionproductos.viewmodel.ProductViewModel
 
 @Composable
-fun AppNavigation(viewModel: ProductViewModel = viewModel()) {
+fun AppNavigation() {
+
+    val viewModel: ProductViewModel = viewModel(factory = ProductViewModel.Factory)
 
     val uiState by viewModel.uiState.collectAsState()
     val navController: NavHostController = rememberNavController()
@@ -21,9 +23,11 @@ fun AppNavigation(viewModel: ProductViewModel = viewModel()) {
         composable(route = "home") {
             HomeScreen(
                 products = uiState.products,
+                apiQueryState = uiState.apiQueryState,
                 total = uiState.cartItems.sumOf { it.price * it.quantity },
                 onNavigateToDetail = {id -> navController.navigate("detalle/$id")},
-                onNavigateToCart = {navController.navigate("cart")}
+                onNavigateToCart = {navController.navigate("cart")},
+                retryAction = viewModel::getProducts
             )
         }
         composable(route = "detalle/{id}",

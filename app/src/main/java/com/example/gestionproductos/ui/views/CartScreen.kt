@@ -72,9 +72,6 @@ fun CartScreen(cartItems: List<CartItem>,
                         )
                     }
                 }
-
-
-
             }
         }
     }

@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.AlertDialog
@@ -23,9 +24,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
+import coil3.request.ImageRequest
+import coil3.request.crossfade
+import com.example.gestionproductos.R
 import com.example.gestionproductos.data.CartItem
 
 @Composable
@@ -71,10 +78,18 @@ fun CartListComponent(cartItem: CartItem,
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Image(
-                painter = painterResource(cartItem.image),
-                contentDescription = cartItem.title,
-                modifier = Modifier.padding(end = 20.dp)
+            AsyncImage(
+                model = ImageRequest.Builder(context = LocalContext.current)
+                    .data(cartItem.thumbnail)
+                    .crossfade(true)
+                    .build(),
+                contentDescription = cartItem.description,
+                error = painterResource(id = R.drawable.ic_broken_image),
+                placeholder = painterResource(id = R.drawable.loading_img),
+                contentScale = ContentScale.Fit,
+                modifier = Modifier
+                    .padding(end = 10.dp)
+                    .size(80.dp)
             )
             Column(
                 modifier = Modifier.weight(1f)

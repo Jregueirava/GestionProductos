@@ -1,0 +1,14 @@
+package com.example.gestionproductos.network
+import com.example.gestionproductos.data.ProductResponse
+import retrofit2.http.GET
+import retrofit2.http.Query
+
+interface ProductApiService {
+
+    @GET("products")
+    suspend fun getProducts(
+        @Query("limit") limit: Int,
+        @Query("skip") skip: Int,
+        @Query("select") select: String
+    ): ProductResponse
+}

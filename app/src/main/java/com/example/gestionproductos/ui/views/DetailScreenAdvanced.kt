@@ -31,12 +31,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
+import coil3.request.ImageRequest
+import coil3.request.crossfade
+import com.example.gestionproductos.R
 import com.example.gestionproductos.data.Product
 import com.example.gestionproductos.ui.components.AddToCartDialog
 
@@ -74,9 +79,18 @@ fun  DetailScreenAdvanced(product: Product,
         ) {
 
             // Imagen principal
-            Image(
-                painter = painterResource(product.image),
-                contentDescription = product.description
+
+            AsyncImage(
+                model = ImageRequest.Builder(context = LocalContext.current)
+                    .data(product.images[0])
+
+                    .crossfade(true)
+                    .build(),
+                contentDescription = product.description,
+                error = painterResource(id = R.drawable.ic_broken_image),
+                placeholder = painterResource(id = R.drawable.loading_img),
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxWidth().padding(end = 20.dp)
             )
 
             Spacer(modifier = Modifier.height(4.dp))

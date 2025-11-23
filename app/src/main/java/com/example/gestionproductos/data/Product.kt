@@ -1,7 +1,9 @@
 package com.example.gestionproductos.data
 
-import androidx.annotation.DrawableRes
+import kotlinx.serialization.Serializable
+import kotlin.math.max
 
+@Serializable
 data class Product(
     val id: Int,
     val title: String,
@@ -11,6 +13,13 @@ data class Product(
     val price: Double = 0.0,
     val sku: String = "",
     val availabilityStatus: String = "",
-    @DrawableRes val image: Int = 0,
+    val images: List<String> = emptyList(),
     val thumbnail: String = ""
-)
+) {
+    val shortDescription: String
+        get() = if (description.length > 80) {
+            description.substring(0, 80) + "..."
+        } else {
+            description
+        }
+}
