@@ -16,9 +16,16 @@ class DefaultAppContainer : AppContainer {
     // https://dummyjson.com/products?limit=30&skip=30&select=id,title,description,category,stock,price,sku,availabilityStatus,images,thumbnail"
     private val baseUrl = "https://dummyjson.com/"
 
+    private val json = Json {
+        ignoreUnknownKeys = true
+        isLenient = true
+        prettyPrint = false
+        explicitNulls = false
+    }
+
     private val retrofit: Retrofit = Retrofit.Builder()
         .addConverterFactory(
-            Json.asConverterFactory("application/json".toMediaType())
+            json.asConverterFactory("application/json".toMediaType())
         )
         .baseUrl(baseUrl)
         .build()
