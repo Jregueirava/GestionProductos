@@ -23,7 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.gestionproductos.data.Product
-import com.example.gestionproductos.ui.components.ProductListComponent
+import com.example.navigationcompose.ui.components.ProductCard
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -61,14 +61,15 @@ fun HomeScreen(products: List<Product>,
                     }
                 }
             )}
-    ) { contentPadding ->
-        LazyColumn (modifier = Modifier.padding(contentPadding),
+    ) {
+        LazyColumn (modifier = Modifier.padding(it),
             verticalArrangement = Arrangement.Top,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             items(products) {
-                product -> ProductListComponent(product = product,
-                                                onClick = { id -> onNavigateToDetail(id)})
+                    product ->
+                ProductCard(product = product,
+                    onClick = { id -> onNavigateToDetail(id)})
             }
         }
     }
