@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "NavigationCompose"
+rootProject.name = "GestionProductos"
 include(":app")
