@@ -2,7 +2,10 @@ package com.example.gestionproductos.model
 import com.example.gestionproductos.data.CartItem
 import com.example.gestionproductos.data.Product
 
+
+enum class ApiQueryState{LOADING, SUCCES, ERROR}
 data class ProductsUiState (
     val products: List<Product> = emptyList(),
-    val cartItems: List<CartItem> = emptyList()
+    val cartItems: List<CartItem> = emptyList(),
+    val apiQueryState: ApiQueryState = ApiQueryState.SUCCES
 )

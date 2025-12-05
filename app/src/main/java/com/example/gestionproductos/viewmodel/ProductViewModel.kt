@@ -2,7 +2,6 @@ package com.example.gestionproductos.viewmodel
 
 import androidx.lifecycle.ViewModel
 import com.example.gestionproductos.data.CartItem
-import com.example.gestionproductos.data.DataSource
 import com.example.gestionproductos.data.Product
 import com.example.gestionproductos.model.ProductsUiState
 import kotlinx.coroutines.flow.MutableStateFlow
