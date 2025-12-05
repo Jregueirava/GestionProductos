@@ -35,6 +35,6 @@ class DefaultAppContainer : AppContainer {
     }
 
     override val productRepository: ProductRepository by lazy {
-        NetworkProductRepository(retrofitService)
+        NetWorkProductRepository(retrofitService)
     }
 }
